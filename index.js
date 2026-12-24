@@ -14,7 +14,7 @@ app.use(express.json());
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/users', usersRouter);
-app.use('/api/notifications', notificationsRouter);
+app.use('/api/fcm', notificationsRouter);
 
 // 404
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
