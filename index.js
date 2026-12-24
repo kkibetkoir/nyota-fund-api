@@ -3,9 +3,6 @@ const helmet = require('helmet');
 const cors = require('cors');
 const morgan = require('morgan');
 const usersRouter = require('./routes/users');
-const loansRouter = require('./routes/loans');
-const mpesaRouter = require('./routes/mpesa');
-const authRouter = require('./routes/auth');
 const notificationsRouter = require('./routes/notifications');
 
 const app = express();
@@ -16,10 +13,7 @@ app.use(morgan('dev'));
 app.use(express.json());
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
-app.use('/api/mpesa', mpesaRouter);
 app.use('/api/users', usersRouter);
-app.use('/api/loans', loansRouter);
-app.use('/api/auth', authRouter);
 app.use('/api/notifications', notificationsRouter);
 
 // 404
