@@ -1,6 +1,6 @@
 require('dotenv').config();
 const app = require('./index');
-const { startPremiumDowngradeJob } = require('./jobs/premiumDowngradeJob');
+//const { startPremiumDowngradeJob } = require('./jobs/premiumDowngradeJob');
 
 const PORT = process.env.PORT || 8080;
 
