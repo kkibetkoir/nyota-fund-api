@@ -5,6 +5,8 @@ const {
   sendMulticastToUser,
   removeUserDeviceToken,
   replaceUserDeviceToken,
+  broadcastToTopic,
+  sendToAllGuests,
 } = require('../services/notificationService');
 const { db } = require('../config/firebase');
 const router = express.Router();
@@ -123,6 +125,21 @@ router.get('/test-broadcast', async (req, res) => {
     );
 
     return res.json({ sent: true, topic, messageId });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+// GET /api/fcm/test-guests
+router.get('/test-guests', async (req, res) => {
+  try {
+    const messageId = await sendToAllGuests(
+      'This is a test title',
+      'This is a test notification body',
+      { screen: '/notifications', source: 'manual-test' }
+    );
+
+    return res.json({ sent: true, topic: 'all_users', messageId });
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
