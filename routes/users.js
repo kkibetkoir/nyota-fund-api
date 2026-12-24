@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const service = require('../services/customerService');
+const service = require('../services/userService');
 
 // Create
 router.post('/', async (req, res, next) => {
