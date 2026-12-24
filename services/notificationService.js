@@ -1,16 +1,6 @@
 const { FieldValue } = require('firebase-admin/firestore');
-const { initializeApp, cert } = require('firebase-admin/app');
-const { getMessaging } = require('firebase-admin/messaging');
-const { getFirestore } = require('firebase-admin/firestore');
+const { db, admin, auth } = require('../config/firebase');
 
-const serviceAccount = require('./serviceAccountKey.json');
-
-initializeApp({
-  credential: cert(serviceAccount),
-});
-
-const messaging = getMessaging();
-const db = getFirestore();
 
 /* Below are complete, reusable async functions handling token storage in Firestore alongside FCM topic management and messaging.*/
 

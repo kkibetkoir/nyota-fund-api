@@ -2,6 +2,7 @@ const admin = require('firebase-admin');
 const { initializeApp, getApps, cert } = require('firebase-admin/app');
 const { getAuth } = require('firebase-admin/auth');
 const { getFirestore } = require('firebase-admin/firestore');
+const { getMessaging } = require('firebase-admin/messaging');
 require('dotenv').config();
 
 const serviceAccount = {
@@ -27,5 +28,6 @@ if (!getApps().length) {
 
 const auth = getAuth();
 const db = getFirestore();
+const messaging = getMessaging();
 
-module.exports = { admin, auth, db };
+module.exports = { admin, auth, db, messaging };
