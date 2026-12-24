@@ -1,5 +1,5 @@
 const { FieldValue } = require('firebase-admin/firestore');
-const { db, admin, auth } = require('../config/firebase');
+const { db, admin, auth, messaging } = require('../config/firebase');
 
 
 /* Below are complete, reusable async functions handling token storage in Firestore alongside FCM topic management and messaging.*/
